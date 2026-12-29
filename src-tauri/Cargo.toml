@@ -2,7 +2,8 @@
 name = "cloudora"
 version = "1.0.4"
 description = "Cloudora — Intelligent Personal Storage & Cloud Archiving"
-authors = ["Cloudora Engineering"]
+authors = ["Saumojit Roy"]
+license = "MIT"
 edition = "2021"
 
 [lib]

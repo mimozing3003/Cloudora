@@ -2,6 +2,8 @@
 
 Cloudora is a Windows desktop app that helps you see what is taking up space, find duplicate files, and keep verified copies of selected files in your Google Drive.
 
+Created by [Saumojit Roy](https://github.com/mimozing3003) and released under the [MIT License](LICENSE).
+
 ![Cloudora dashboard showing disk usage, recommendations, and the Google Drive connection](docs/screenshots/dashboard.png)
 
 ## Tech stack
