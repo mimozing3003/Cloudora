@@ -18,20 +18,35 @@ Cloudora is a Windows desktop app that helps you see what is taking up space, fi
 
 ```mermaid
 flowchart TD
-    A["Choose folders"] --> B["Scan files and index metadata in SQLite"]
-    B --> C["Browse files and review duplicate suggestions"]
-    C --> D["Select files and review the archive confirmation"]
-    D --> E{"Choose an action"}
-    E -->|Check locally| F["Validate the selected files without uploading"]
-    E -->|Upload and verify| G["Sign in to Google Drive if needed"]
-    G --> H["Upload a copy and verify its size and SHA-256"]
-    H --> I["Record the verified archive and keep the original file"]
-    I --> J["Select an archive and restore destination"]
-    J --> K["Download to a staging file and verify SHA-256"]
-    K --> L["Place the verified file at the destination"]
+    subgraph Local["1 · Organize locally"]
+        folders["Choose folders"] --> scan["Scan and index files in SQLite"]
+        scan --> select["Review duplicates and select files"]
+        select --> action{"Check locally or upload?"}
+        action -->|Check locally| dryRun["Validate selected files locally"]
+    end
+
+    subgraph Drive["2 · Archive to Google Drive"]
+        signIn{"Google Drive connected?"}
+        signIn -->|No| oauth["Sign in and approve Drive access"]
+        signIn -->|Yes| upload["Upload a copy"]
+        oauth --> upload
+        upload --> verified{"Drive size and SHA-256 match?"}
+        verified -->|Yes| record["Save archive record · Keep original"]
+        verified -->|No| retry["Report failure · Keep original"]
+    end
+
+    subgraph Restore["3 · Restore a verified copy"]
+        choose["Choose an archive and destination"] --> download["Download to a temporary file"]
+        download --> valid{"SHA-256 matches?"}
+        valid -->|Yes| place["Restore the file"]
+        valid -->|No| reject["Report failure · Keep destination intact"]
+    end
+
+    action -->|Upload and verify| signIn
+    record --> choose
 ```
 
-The [system design](docs/system-design.md) covers the service boundaries, authorization sequence, transfer recovery, and update trust model.
+See the [system design](docs/system-design.md) for the OAuth callback, storage boundaries, transfer recovery, and update trust model.
 
 ## What you can do
 
@@ -53,6 +68,10 @@ The [system design](docs/system-design.md) covers the service boundaries, author
 </details>
 
 Screenshots were captured from the Windows app using synthetic files and a disposable profile.
+
+## Install on Windows
+
+Download the Windows x64 installer from [GitHub Releases](https://github.com/mimozing3003/Cloudora/releases/latest). Open **Settings → App updates** to check for signed releases or enable automatic installation while Cloudora is idle.
 
 ## Build on Windows
 

@@ -1,6 +1,6 @@
 [package]
 name = "cloudora"
-version = "1.0.3"
+version = "1.0.4"
 description = "Cloudora — Intelligent Personal Storage & Cloud Archiving"
 authors = ["Cloudora Engineering"]
 edition = "2021"
