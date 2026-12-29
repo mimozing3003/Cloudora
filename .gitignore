@@ -10,16 +10,24 @@
 # Environment and credential material
 .env
 .env.*
+*.env
+.envrc
+.npmrc
+.netrc
 *.pem
 *.key
 *.pfx
 *.p12
+*.p8
+*.kdbx
 *.keystore
 *.mobileprovision
 *.dpapi
 *.sig
 **/client_secret*.json
 **/credentials*.json
+**/service-account*.json
+**/service_account*.json
 **/token*.json
 **/access_token*
 **/refresh_token*

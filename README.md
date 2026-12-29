@@ -4,6 +4,35 @@ Cloudora is a Windows desktop app that helps you see what is taking up space, fi
 
 ![Cloudora dashboard showing disk usage, recommendations, and the Google Drive connection](docs/screenshots/dashboard.png)
 
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Desktop shell | Tauri 2 and Microsoft Edge WebView2 on Windows |
+| Interface | React 19, TypeScript, Vite, and Tailwind CSS |
+| Local processing | Rust and Tokio for scanning, file hashing, and transfer jobs |
+| Storage | SQLite for the file index, archive records, and job history |
+| Cloud and security | Google Drive API, Desktop OAuth with PKCE, Windows DPAPI, and signed app updates |
+
+## App flow
+
+```mermaid
+flowchart TD
+    A["Choose folders"] --> B["Scan files and index metadata in SQLite"]
+    B --> C["Browse files and review duplicate suggestions"]
+    C --> D["Select files and review the archive confirmation"]
+    D --> E{"Choose an action"}
+    E -->|Check locally| F["Validate the selected files without uploading"]
+    E -->|Upload and verify| G["Sign in to Google Drive if needed"]
+    G --> H["Upload a copy and verify its size and SHA-256"]
+    H --> I["Record the verified archive and keep the original file"]
+    I --> J["Select an archive and restore destination"]
+    J --> K["Download to a staging file and verify SHA-256"]
+    K --> L["Place the verified file at the destination"]
+```
+
+The [system design](docs/system-design.md) covers the service boundaries, authorization sequence, transfer recovery, and update trust model.
+
 ## What you can do
 
 | Feature | How it works |
